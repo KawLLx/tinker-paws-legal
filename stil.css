@@ -318,3 +318,9 @@ th {
     min-width: 150px;
   }
 }
+
+/* one language at a time (dil.js); without JavaScript both stay visible */
+html[data-dil="en"] #tr,
+html[data-dil="tr"] #en {
+  display: none;
+}
