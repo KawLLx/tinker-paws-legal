@@ -14,14 +14,15 @@
       else { var y = a.getAttribute("data-en") || a.textContent; a.setAttribute("data-en", y); a.textContent = d === "tr" && BASLIK[y] || y; }
     });
   }
-  var dil = adresteki() || sakli() || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+  function temizle() { history.replaceState(null, "", location.pathname + location.search); }   // keeps the browser from jumping past the header
+  var istenen = adresteki(); if (istenen) { sakla(istenen); temizle(); }
+  var dil = istenen || sakli() || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
   kok.setAttribute("data-dil", dil);
   document.addEventListener("DOMContentLoaded", function () {
     goster(dil);
     document.querySelectorAll('.dil a[href="#en"], .dil a[href="#tr"]').forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); var d = a.getAttribute("href").slice(1); sakla(d); history.replaceState(null, "", "#" + d); goster(d); window.scrollTo(0, 0); });
+      a.addEventListener("click", function (e) { e.preventDefault(); var d = a.getAttribute("href").slice(1); sakla(d); goster(d); window.scrollTo(0, 0); });
     });
-    if (location.hash) window.scrollTo(0, 0);
   });
-  window.addEventListener("hashchange", function () { var d = adresteki(); if (d) { sakla(d); goster(d); } });
+  window.addEventListener("hashchange", function () { var d = adresteki(); if (d) { sakla(d); goster(d); temizle(); window.scrollTo(0, 0); } });
 })();
